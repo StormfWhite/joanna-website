@@ -1,0 +1,314 @@
+<!-- ============================================================
+     EXPANDING TABS — paste this whole block into its own
+     Squarespace "Code Block" (Embed / Code element), set to HTML.
+     Pure HTML/CSS, NO JavaScript.
+     - Hovering a tab (or its short bridge, or the panel) opens
+       that tab's panel.
+     - Clicking a tab "pins" it open; clicking anywhere else on
+       the page closes it again.
+     - All three panels open at the exact same fixed position on
+       screen (it doesn't move between tabs). Each tab has its
+       own small invisible "bridge" scoped to just its own row,
+       which only needs to cross the short horizontal gap to
+       reach the panel - since the panel is tall enough to
+       already span the vertical range covering every tab, no
+       two tabs' bridges can ever overlap each other.
+     - NOTE: since this has no JavaScript, it cannot detect
+       scrolling, so panels don't auto-close when scrolled out
+       of view.
+     Edit the bio text inside each <div class="bio-panel"> below.
+     ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+
+<style>
+  #joannaAbout {
+    --bg: #DED6B8;
+    --ink: #34302A;
+    --muted: #6D5A39;
+    --yellow: #AF8549;
+    --rose: #B5654F;
+    --dark: #343020;
+    width: 100%;
+    font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+    box-sizing: border-box;
+  }
+  #joannaAbout * { box-sizing: border-box; }
+
+  #joannaAbout .tabs-row {
+    position: fixed;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 3;
+  }
+
+  #joannaAbout .about-wrap {
+    position: relative;
+    width: fit-content;
+  }
+
+  /* Invisible bridge covering the gap between each tab and the
+     shared panel. It's anchored to the tab's own box, so its
+     height always exactly matches that tab, and it can never
+     overlap another tab's bridge - while the panel itself is a
+     single tall, fixed-position element that already spans the
+     vertical range covering every tab's row, so each short
+     bridge only needs to cross the horizontal gap to reach it. */
+  #joannaAbout .hover-bridge {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 50px;
+    height: 100%;
+    z-index: 1;
+    cursor: default;
+  }
+
+  /* Hidden checkbox drives the "pinned open via click" state */
+  #joannaAbout .tab-checkbox {
+    position: absolute;
+    width: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Full-page invisible overlay: only appears while pinned open,
+     so clicking anywhere outside the tab/panel closes it again. */
+  #joannaAbout .tab-overlay {
+    display: none;
+  }
+  #joannaAbout .tab-checkbox:checked ~ .tab-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    cursor: default;
+  }
+
+  /* ---- The tab itself ---- */
+  #joannaAbout .tab-btn {
+    position: relative;
+    z-index: 2;
+    display: block;
+    padding: 20px 34px 20px 26px;
+    background: linear-gradient(160deg, rgba(230,222,195,0.94), rgba(222,214,184,0.94));
+    border: 1px solid var(--yellow);
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    box-shadow:
+      inset 0 0 0 1px rgba(175,133,73,0.3),
+      4px 0 14px rgba(0,0,0,0.15);
+    color: var(--dark);
+    font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+    font-weight: 500;
+    font-size: 22px;
+    font-style: italic;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    width: 190px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  #joannaAbout .tab-btn:hover,
+  #joannaAbout .tab-checkbox:checked ~ .tab-btn {
+    background: linear-gradient(160deg, var(--rose), #8f4a3a);
+    border-color: var(--rose);
+    color: var(--ink);
+  }
+
+  /* ---- The expanding bio panel + side images, as one group ---- */
+  #joannaAbout .panel-group {
+    position: fixed;
+    top: 50%;
+    left: 240px;
+    right: 20px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-height: 85vh;
+    opacity: 0;
+    transform: translateY(-50%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+  }
+
+  #joannaAbout .about-wrap:hover .panel-group,
+  #joannaAbout .tab-checkbox:checked ~ .panel-group {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.3s ease, visibility 0s linear 0s;
+  }
+
+  #joannaAbout .bio-panel {
+    width: 680px;
+    max-height: 85vh;
+    background: rgba(222, 214, 184, 0.96);
+    border: 1px solid var(--yellow);
+    border-radius: 6px;
+    box-shadow:
+      inset 0 0 0 1px rgba(175,133,73,0.25),
+      0 20px 50px rgba(0,0,0,0.4);
+    color: var(--dark);
+    overflow-y: auto;
+    padding: 30px;
+    flex-shrink: 0;
+  }
+
+  #joannaAbout .bio-panel .headshot {
+    float: left;
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--yellow);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    margin: 2px 22px 12px 0;
+  }
+
+  #joannaAbout .bio-panel p {
+    margin: 0 0 16px;
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+
+  #joannaAbout .bio-panel p:last-child {
+    margin-bottom: 0;
+  }
+
+  #joannaAbout .bio-panel::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+
+  /* ---- Side images, sitting next to the panel in the flex group ---- */
+  #joannaAbout .side-images {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex-shrink: 0;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  #joannaAbout .side-images img {
+    width: 420px;
+    height: 310px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--yellow);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+  }
+
+  #joannaAbout .side-images img.img-full {
+    width: 480px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  @media (max-width: 900px) {
+    #joannaAbout .side-images { display: none; }
+  }
+</style>
+
+<div id="joannaAbout">
+  <div class="tabs-row">
+
+    <div class="about-wrap">
+      <input type="checkbox" id="tab-about" class="tab-checkbox">
+      <label for="tab-about" class="tab-btn">About Me</label>
+      <div class="panel-group">
+        <div class="bio-panel">
+          <img class="headshot" src="https://raw.githubusercontent.com/StormfWhite/joanna-website/7e7679838bbfefc3886633e89e43a60398359fe2/images/Joannaheadshot.jpg" alt="Joanna Thornhill headshot" />
+          <p>Joanna Thornhill is a teacher of Ancient Greek and Latin, and a zealous pursuer of all higher knowledge. She is from Los Angeles, California, received a BA in the Liberal Arts from St. John's College in Santa Fe, New Mexico, where she studied philosophy, literature, history, mathematics, music. Since discovering the practice of spoken Ancient Greek and Latin, she has spent many years building and refining her ability to use these languages in a way that resembles the diction classical authors as much as possible. She started τὸ σχολαστήριον to create a home for high-quality Ancient Greek learning.</p>
+          <p>Joanna's bread and butter is the art of conversation — specifically, the rigorous, in-depth discussion of humanity's greatest written works. This is the art of piercing through each author's words to reveal the eternal truths and beauties that lie therein. She developed and honed this skill through her four years of study at St. John's, where every class is centered around the discussion of a particular great book. She seeks to bring this practice of high-level reading and interpretation to world of spoken Ancient Greek.</p>
+          <p>Outside of her academic pursuits, Joanna likes to spend time in the outdoors and going on hikes, and she is also an avid home cook. Her favorite cuisines to cook are Mexican, Indian, Greek, and Levantine.</p>
+        </div>
+        <div class="side-images">
+          <img class="img-full" src="https://raw.githubusercontent.com/StormfWhite/joanna-website/e13401b0b40eacbac0ded675a068e2b28702620b/images/Joannabooks.jpg" alt="Joanna with books" />
+        </div>
+      </div>
+      <label for="tab-about" class="hover-bridge" aria-hidden="true"></label>
+      <label for="tab-about" class="tab-overlay" aria-hidden="true"></label>
+    </div>
+
+    <div class="about-wrap">
+      <input type="checkbox" id="tab-schol" class="tab-checkbox">
+      <label for="tab-schol" class="tab-btn">What is τὸ σχολαστήριον;</label>
+      <div class="panel-group">
+        <div class="bio-panel">
+          <p>The Greek word "σχολαστήριον" refers to a place in which one enjoys σχολή, or leisure. This word, σχολή, does not just have the negative sense of time spent away from work – it also calls to mind the higher human activities which leisure enables us to pursue. Philosophy, religion, art, music, history – these are the activities that all our toils and efforts award us. These higher spiritual pursuits are ends in themselves, and all else we do ultimately has the goal of raising ourselves and others to the level where we can properly engage in these activities.</p>
+          <p>Here, we do not seek to learn a language as an end in itself – rather, our pursuit of mastery and a high level of active proficiency is always with the goal of enabling profound, rigorous, and life-changing conversations about ancient texts.</p>
+          <p>Immersing ourselves in the profound beauty and richness of spirit that we find in Ancient Greek texts has the power to renew and radically change our souls. It was said well by Hegel that this study is "the spiritual bath, the secular baptism that first and indelibly attunes and tinctures the soul in respect of taste and knowledge. For this initiation a general, perfunctory acquaintance with ancients is not sufficient; we must take up our lodging with them so that we can breathe their air, absorb their ideas, their manners, one might even say their errors and prejudices, and become at home in this world – the fairest that ever has been."</p>
+          <p>But how are we to enter into this world, we moderns whose intuitions and biases are radically different than those of the ancients? The task rightly appears to be a daunting one.</p>
+          <p>Just as Dante needed Virgil as his guide into the underworld, so we too are greatly benefitted by the assistance of someone who has already treaded these deep waters of human thought. Merely understanding the words and grammar of what we read is not enough – often times the most obvious reading of a given phrase or sentence in an ancient text will not be the correct one, and sometimes it will even be the complete opposite.</p>
+        </div>
+      </div>
+      <label for="tab-schol" class="hover-bridge" aria-hidden="true"></label>
+      <label for="tab-schol" class="tab-overlay" aria-hidden="true"></label>
+    </div>
+
+    <div class="about-wrap">
+      <input type="checkbox" id="tab-method" class="tab-checkbox">
+      <label for="tab-method" class="tab-btn">My Teaching Method</label>
+      <div class="panel-group">
+        <div class="bio-panel">
+          <p>Replace this paragraph with a description of your teaching method — how a typical lesson is structured, the balance between spoken practice, reading, and grammar, and what makes your approach distinct.</p>
+          <p>You can add a second paragraph here on pacing, materials, or the kinds of texts and conversations students can expect to work through as they progress.</p>
+        </div>
+        <div class="side-images">
+          <img src="https://raw.githubusercontent.com/StormfWhite/joanna-website/e13401b0b40eacbac0ded675a068e2b28702620b/images/joannateaching2.jpg" alt="Joanna teaching" />
+          <img src="https://raw.githubusercontent.com/StormfWhite/joanna-website/e13401b0b40eacbac0ded675a068e2b28702620b/images/joanna-teaching-3.JPG" alt="Joanna teaching" />
+        </div>
+      </div>
+      <label for="tab-method" class="hover-bridge" aria-hidden="true"></label>
+      <label for="tab-method" class="tab-overlay" aria-hidden="true"></label>
+    </div>
+
+  </div>
+</div>
+  
+  
+
+
+
+</div>
+
+<style class="transform-vars">
+    .fe-block-yui_3_17_2_1_1787926384381_668 {
+      --opacity: 100%;
+      --translate-x: 0px;
+      --translate-y: 0px;
+      --rotation: 0deg;
+      --scale-x: 100%;
+      --scale-y: 100%;
+      --skew-x: 0deg;
+      --skew-y: 0deg;
+      --origin-x: 50%;
+      --origin-y: 50%;
+      --block-transform: none;
+
+      opacity: var(--opacity, 1);
+      transform: var(--block-transform);
+      transform-origin: var(--origin-x) var(--origin-y);
+    }
+  </style><style class="transform-overrides-vars">
+  
+</style>
