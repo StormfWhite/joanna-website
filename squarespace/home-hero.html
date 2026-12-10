@@ -1,0 +1,236 @@
+<!-- ============================================================
+     HERO SECTION — paste this whole block into a Squarespace
+     "Code Block" (Embed / Code element), set to HTML.
+     Bold, thick-lined, high-contrast redesign.
+     ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  #joannaHero {
+    --bg: rgba(61, 69, 72, 0.72);
+    --ink: #F4EFDF;
+    --muted: #C7C3B4;
+    --yellow: #BBB03A;
+    --teal: #49869C;
+    --red: #BD4244;
+    --line: 4px;
+
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    box-sizing: border-box;
+  }
+  #joannaHero * { box-sizing: border-box; }
+
+  #joannaHero .hero-wrap {
+    position: relative;
+    padding: 0;
+  }
+
+  #joannaHero .hero-grid {
+    position: relative;
+    width: fit-content;
+    margin: 0 auto;
+  }
+
+  /* ---- Text block ---- */
+  #joannaHero .teaching-style {
+    position: relative;
+    width: fit-content;
+    padding: 2.8rem 3.4rem 8rem;
+    max-width: 800px;
+    color: var(--ink);
+  }
+
+  #joannaHero .bubble-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  #joannaHero h1 {
+    font-size: clamp(26px, 2.8vw, 38px);
+    margin: 0 0 20px;
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+    white-space: nowrap;
+  }
+
+  #joannaHero .lead {
+    color: var(--muted);
+    font-size: clamp(16px, 1.1vw, 19px);
+    line-height: 1.6;
+    margin: 0;
+    max-width: 46ch;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.45);
+  }
+
+  #joannaHero .lead-sub {
+    margin: 10px 0 0;
+    font-size: 14px;
+    font-style: italic;
+    color: rgba(199, 195, 180, 0.75);
+    text-shadow: 0 1px 6px rgba(0,0,0,0.45);
+  }
+
+  #joannaHero .cta-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+
+  #joannaHero .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: var(--line) solid var(--ink);
+    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+
+  #joannaHero .btn:hover {
+    transform: translate(-3px, -3px);
+  }
+
+  #joannaHero a.btn.primary {
+    background: var(--teal);
+    color: var(--ink) !important;
+    border-color: var(--ink);
+  }
+  #joannaHero a.btn.primary:hover {
+    background: var(--ink) !important;
+    color: var(--teal) !important;
+    border-color: var(--teal);
+  }
+
+  #joannaHero a.btn.ghost {
+    background: transparent;
+    color: var(--ink) !important;
+    border-color: var(--ink);
+  }
+  #joannaHero a.btn.ghost:hover {
+    background: var(--ink) !important;
+    color: var(--bg) !important;
+  }
+
+  /* ---- Image block removed ---- */
+
+  /* ---- English/Greek hover swap ---- */
+  #joannaHero h1,
+  #joannaHero .btn {
+    display: inline-grid;
+  }
+
+  #joannaHero .lead,
+  #joannaHero .lead-sub {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  #joannaHero .btn {
+    display: inline-grid;
+    justify-items: center;
+    align-items: center;
+  }
+
+  #joannaHero .en,
+  #joannaHero .gr {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+  }
+
+  #joannaHero .en {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.35s ease, visibility 0s linear 0s;
+  }
+
+  #joannaHero .teaching-style:hover .en {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+  }
+
+  #joannaHero .teaching-style:hover .gr {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.35s ease, visibility 0s linear 0s;
+  }
+
+  #joannaHero .btn:hover .en {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.25s ease, visibility 0s linear 0s;
+  }
+
+  #joannaHero .btn:hover .gr {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+  }
+
+  #joannaHero .btn .gr {
+    font-size: 0.82em;
+    letter-spacing: 0.01em;
+  }
+
+  @media (max-width: 960px) {
+    #joannaHero .teaching-style { max-width: 100%; }
+  }
+</style>
+
+<div id="joannaHero">
+  <section class="hero-wrap">
+    <div class="hero-grid">
+      <div class="teaching-style">
+        <svg class="bubble-svg" viewBox="0 0 100 124" preserveAspectRatio="none">
+          <path d="M14,2
+                   Q50,-6 86,2
+                   A12,12 0 0 1 98,14
+                   Q106,50 98,88
+                   A12,12 0 0 1 86,96
+                   H80
+                   C 84,104 88,112 96,120
+                   C 86,114 74,104 66,96
+                   Q40,102 14,96
+                   A12,12 0 0 1 2,88
+                   Q-6,50 2,14
+                   A12,12 0 0 1 14,2
+                   Z"
+                fill="rgba(61,69,72,0.72)"
+                stroke="#BBB03A"
+                stroke-width="4.5"
+                stroke-dasharray="8 5"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                vector-effect="non-scaling-stroke" />
+        </svg>
+        <h1><span class="en">Hi, I'm Joanna Thornhill</span><span class="gr">Χαῖρε, ὄνομά μοι Ἰωάννα</span></h1>
+        <p class="lead"><span class="en">I will teach you to read and speak Ancient Greek just as the ancients did, through full immersion into their language and ideas!</span><span class="gr">Διδάξω σε ἑλληνίζειν γνησίως τε καὶ ἱνακῶς, γνώριμα καὶ προσήγορα ποιοῦσα τὰ ἐκείνων ἤθη καὶ φωνήν.</span></p>
+        <p class="lead-sub"><span class="en">I offer 1:1 as well as small group classes.</span><span class="gr">μανθάνοις ἂν εἴτε κατ' ἰδίαν εἴτε κατὰ τάξεις.</span></p/΄ππ>
+        <div class="cta-row">
+          <a href="/courses" class="btn primary"><span class="en">Learn with me</span><span class="gr">Μάνθανε παρ' ἐμοῦ</span></a>
+          <a href="/contact" class="btn ghost"><span class="en">Ask a question</span><span class="gr">ἐροῦ τι</span></a>
+          <a href="/bio" class="btn ghost"><span class="en">About</span><span class="gr">Περὶ ἐμοῦ</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
