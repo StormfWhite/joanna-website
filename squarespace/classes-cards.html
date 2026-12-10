@@ -61,12 +61,6 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
-    opacity: 0.5;
-    transition: opacity 0.3s ease;
-  }
-
-  #joannaClasses .cards:hover {
-    opacity: 1;
   }
 
   #joannaClasses .card {
@@ -186,6 +180,37 @@
   #joannaClasses .fine { margin-top: 18px; }
   @media (max-width: 1100px) { #joannaClasses .cards { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 640px) { #joannaClasses .cards { grid-template-columns: 1fr; } }
+  /* short preview on the card, full text in a popover (no JavaScript) */
+  #joannaClasses .card { position: relative; transition: transform 0.2s ease; }
+  @media (hover: hover) { #joannaClasses .cards .card:hover { transform: translateY(-3px); } }
+  #joannaClasses .cards .desc {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4;
+    overflow: hidden; flex-grow: 0; margin-bottom: 4px; }
+  #joannaClasses .more {
+    align-self: flex-start; margin: 0 0 auto; padding: 0 0 18px; background: none; border: 0;
+    font: inherit; font-size: 14px; color: var(--rust); text-decoration: underline; cursor: pointer; }
+  #joannaClasses .more::after { content: ""; position: absolute; inset: 0; }  /* whole card opens */
+  #joannaClasses .cards .btn { position: relative; z-index: 1; }              /* except Sign Up */
+  #joannaClasses .pop:not(:popover-open) { display: none; }
+  #joannaClasses .pop {
+    position: fixed; inset: 0; margin: auto; width: min(860px, 94vw); height: fit-content;
+    max-height: 90vh; overflow-y: auto; overscroll-behavior: contain; padding: 2.5rem 2.5rem 2rem; }
+  #joannaClasses .pop::backdrop { background: rgba(46,32,24,0.75); }
+  #joannaClasses .pop h3 { font-size: 34px; padding-right: 24px; }
+  #joannaClasses .pop .greek { font-size: 19px; }
+  #joannaClasses .pop .level { font-size: 16px; }
+  #joannaClasses .pop .desc { font-size: 19px; line-height: 1.6; margin-bottom: 28px; flex-grow: 0; }
+  #joannaClasses .pop .btn { flex-shrink: 0; }
+  #joannaClasses .close {
+    position: absolute; top: 10px; right: 14px; background: none; border: 0; padding: 6px;
+    font-size: 22px; line-height: 1; color: var(--brown-mid); cursor: pointer; }
+  body:has(#joannaClasses .pop:popover-open) { overflow: hidden; }
+  @media (max-width: 640px) {
+    #joannaClasses .pop { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh;
+      border-radius: 0; padding: 2.5rem 1.25rem 1.5rem; }
+    #joannaClasses .pop h3 { font-size: 28px; }
+    #joannaClasses .pop .desc { font-size: 17px; }
+  }
 </style>
 
 <div id="joannaClasses">
@@ -198,11 +223,22 @@
     <div class="cards">
 
       <div class="card">
+        <h3>Individual Tutoring</h3>
+        <div class="greek">ἰδία μάθησις</div>
+        <div class="price">$75 <span class="unit">/ 1-hour session</span></div>
+        <div class="level">Level: all levels</div>
+        <p class="desc">From beginner to advanced, whether you are starting from nothing or want help reading difficult authors proficiently, I will create a custom learning program with you so that you can meet your language learning goals. Private lessons are available for both Ancient Greek and Latin.</p>
+        <button type="button" class="more" popovertarget="jc-tutoring">Read more</button>
+        <a href="/contact" class="btn" target="_top">Book Now</a>
+      </div>
+
+      <div class="card">
         <h3>The Gospel of Matthew</h3>
         <div class="greek">τὸ κατὰ Ματθαῖον εὐαγγέλιον</div>
         <div class="price">$400 <span class="unit">/ ten-week course</span></div>
         <div class="level">Level: Beginner to Intermediate, no prior speaking experience needed</div>
         <p class="desc">The Greek is simple, the teachings profound. We will read and discuss some of the most noteworthy passages from this gospel, such as the Sermon on the Mount (including the Beatitudes), Jesus’s parables and miracles, and finally his death and resurrection. The simple prose style of this gospel makes it accessible for students of most levels. This class is for anyone with a solid foundation in Ancient Greek, equivalent to two semesters of study. No prior experience in speaking Ancient Greek is required, but it won’t hurt!</p>
+        <button type="button" class="more" popovertarget="jc-matthew">Read more</button>
         <a href="/contact" class="btn" target="_top">Sign Up</a>
       </div>
 
@@ -212,6 +248,7 @@
         <div class="price">$400 <span class="unit">/ ten-week course</span></div>
         <div class="level">Level: Intermediate, some speaking experience recommended</div>
         <p class="desc">These stories are famous for their talking animals, humor, and often brutal moral lessons. They are written in simple but elegant Greek prose, perfect for beginner to intermediate students looking for something to help them progress to more advanced texts. We will place special emphasis in this class on the proper use of the Greek verb and participle system in telling stories. You will learn how Greek authors place emphasis and establish a sequence of events in their stories, and practice doing it yourself. You will then use what you’ve learned to craft and tell your own Aesop’s fable all in Ancient Greek!</p>
+        <button type="button" class="more" popovertarget="jc-aesop">Read more</button>
         <a href="/contact" class="btn" target="_top">Sign Up</a>
       </div>
 
@@ -221,20 +258,52 @@
         <div class="price">$400 <span class="unit">/ ten-week course</span></div>
         <div class="level">Level: Intermediate to Advanced, some speaking experience highly recommended</div>
         <p class="desc">Who is the greater hero: Achilles or Odysseus? What did the Ancient Greeks think about their famous word polytropos? Is it better to tell falsehoods on purpose or on accident? We will unravel the twists and turns of this dialogue as we read it and examine each line of argumentation. We will also pay special attention to Plato’s use of Attic idiom which, while challenging to unfamiliar readers, makes his prose unmatched in its elegance and wit. This class is for intermediate to advanced students who have at least some experience speaking Ancient Greek.</p>
+        <button type="button" class="more" popovertarget="jc-hippias">Read more</button>
         <a href="/contact" class="btn" target="_top">Sign Up</a>
       </div>
 
-      <div class="card">
+    </div>
+
+    <p class="fine">Class sessions are recorded if students wish to review or watch classes they miss. Full refunds may be requested until the first class, and during the term may be given on a pro rata basis.</p>
+
+    <div class="card pop" id="jc-tutoring" popover>
+      <button type="button" class="close" popovertarget="jc-tutoring" popovertargetaction="hide" aria-label="Close">&#10005;</button>
         <h3>Individual Tutoring</h3>
         <div class="greek">ἰδία μάθησις</div>
         <div class="price">$75 <span class="unit">/ 1-hour session</span></div>
         <div class="level">Level: all levels</div>
         <p class="desc">From beginner to advanced, whether you are starting from nothing or want help reading difficult authors proficiently, I will create a custom learning program with you so that you can meet your language learning goals. Private lessons are available for both Ancient Greek and Latin.</p>
         <a href="/contact" class="btn" target="_top">Book Now</a>
-      </div>
-
     </div>
 
-    <p class="fine">Class sessions are recorded if students wish to review or watch classes they miss. Full refunds may be requested until the first class, and during the term may be given on a pro rata basis.</p>
+    <div class="card pop" id="jc-matthew" popover>
+      <button type="button" class="close" popovertarget="jc-matthew" popovertargetaction="hide" aria-label="Close">&#10005;</button>
+        <h3>The Gospel of Matthew</h3>
+        <div class="greek">τὸ κατὰ Ματθαῖον εὐαγγέλιον</div>
+        <div class="price">$400 <span class="unit">/ ten-week course</span></div>
+        <div class="level">Level: Beginner to Intermediate, no prior speaking experience needed</div>
+        <p class="desc">The Greek is simple, the teachings profound. We will read and discuss some of the most noteworthy passages from this gospel, such as the Sermon on the Mount (including the Beatitudes), Jesus’s parables and miracles, and finally his death and resurrection. The simple prose style of this gospel makes it accessible for students of most levels. This class is for anyone with a solid foundation in Ancient Greek, equivalent to two semesters of study. No prior experience in speaking Ancient Greek is required, but it won’t hurt!</p>
+        <a href="/contact" class="btn" target="_top">Sign Up</a>
+    </div>
+
+    <div class="card pop" id="jc-aesop" popover>
+      <button type="button" class="close" popovertarget="jc-aesop" popovertargetaction="hide" aria-label="Close">&#10005;</button>
+        <h3>Aesop’s Fables and Storytelling</h3>
+        <div class="greek">οἱ Αἰσώπου μῦθοι καὶ μυθολογία</div>
+        <div class="price">$400 <span class="unit">/ ten-week course</span></div>
+        <div class="level">Level: Intermediate, some speaking experience recommended</div>
+        <p class="desc">These stories are famous for their talking animals, humor, and often brutal moral lessons. They are written in simple but elegant Greek prose, perfect for beginner to intermediate students looking for something to help them progress to more advanced texts. We will place special emphasis in this class on the proper use of the Greek verb and participle system in telling stories. You will learn how Greek authors place emphasis and establish a sequence of events in their stories, and practice doing it yourself. You will then use what you’ve learned to craft and tell your own Aesop’s fable all in Ancient Greek!</p>
+        <a href="/contact" class="btn" target="_top">Sign Up</a>
+    </div>
+
+    <div class="card pop" id="jc-hippias" popover>
+      <button type="button" class="close" popovertarget="jc-hippias" popovertargetaction="hide" aria-label="Close">&#10005;</button>
+        <h3>Plato’s Lesser Hippias</h3>
+        <div class="greek">Πλάτωνος Ἱππίας Ἐλάττων</div>
+        <div class="price">$400 <span class="unit">/ ten-week course</span></div>
+        <div class="level">Level: Intermediate to Advanced, some speaking experience highly recommended</div>
+        <p class="desc">Who is the greater hero: Achilles or Odysseus? What did the Ancient Greeks think about their famous word polytropos? Is it better to tell falsehoods on purpose or on accident? We will unravel the twists and turns of this dialogue as we read it and examine each line of argumentation. We will also pay special attention to Plato’s use of Attic idiom which, while challenging to unfamiliar readers, makes his prose unmatched in its elegance and wit. This class is for intermediate to advanced students who have at least some experience speaking Ancient Greek.</p>
+        <a href="/contact" class="btn" target="_top">Sign Up</a>
+    </div>
   </div>
 </div>
