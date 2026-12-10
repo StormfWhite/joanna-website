@@ -168,54 +168,73 @@
   @media (max-width: 640px) {
     #joannaClasses .cards { grid-template-columns: 1fr; }
   }
+  /* four offerings with full descriptions */
+  #joannaClasses .classes-wrap { max-width: 1320px; max-height: 100vh; overflow-y: auto; padding: 24px 20px; }
+  #joannaClasses .section-head { margin-bottom: 20px; }
+  #joannaClasses .cards { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  #joannaClasses .card { padding: 1.4rem 1.2rem; }
+  #joannaClasses .card .greek { font-size: 15px; color: var(--brown-mid); margin-bottom: 8px; }
+  #joannaClasses .card .price { margin-bottom: 8px; }
+  #joannaClasses .card .unit { font-size: 13px; font-weight: 400; color: var(--brown-mid); }
+  #joannaClasses .card .level { font-size: 13px; font-style: italic; color: var(--rust); margin-bottom: 10px; }
+  #joannaClasses .card .desc { flex-grow: 1; margin: 0 0 18px; font-size: 14px; line-height: 1.45; color: var(--brown-mid); }
+  #joannaClasses .fine { max-width: 760px; margin: 18px auto 0; text-align: center; font-size: 13px; line-height: 1.5; color: var(--tan); }
+  /* keep the small print readable over the painting */
+  #joannaClasses .section-head p, #joannaClasses .fine {
+    display: table; margin-left: auto; margin-right: auto; padding: 6px 14px;
+    background: rgba(46,32,24,0.82); border-radius: 6px; color: var(--cream); }
+  #joannaClasses .fine { margin-top: 18px; }
+  @media (max-width: 1100px) { #joannaClasses .cards { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { #joannaClasses .cards { grid-template-columns: 1fr; } }
 </style>
 
 <div id="joannaClasses">
   <div class="classes-wrap">
     <div class="section-head">
       <h2>Classes &amp; Tutoring</h2>
-      <p>Choose the path that fits your goals. New sessions open monthly.</p>
+      <p>Start week of Feb 15 – Ten week courses, 1.5 hour sessions for group classes, 1 hour for individual.</p>
     </div>
 
     <div class="cards">
 
       <div class="card">
-        <h3>Beginner Latin</h3>
-        <div class="price">$199 <span style="font-size:13px; font-weight:400; color:var(--brown-mid);">/ 4 weeks</span></div>
-        <ul>
-          <li>2× 60-minute live sessions per week</li>
-          <li>Graded readings + vocabulary deck</li>
-          <li>Small group (4–6 students)</li>
-          <li>Session recordings included</li>
-        </ul>
-        <a href="/contact" class="btn">Sign Up</a>
-      </div>
-
-      <div class="card featured">
-        <span class="badge">Most Popular</span>
-        <h3>Ancient Greek Foundations</h3>
-        <div class="price">$229 <span style="font-size:13px; font-weight:400; color:var(--brown-mid);">/ course</span></div>
-        <ul>
-          <li>Weekly 90-minute seminar</li>
-          <li>Attic core with Homeric readings</li>
-          <li>Sight-reading from week two</li>
-          <li>Office hours included</li>
-        </ul>
-        <a href="/contact" class="btn">Sign Up</a>
+        <h3>The Gospel of Matthew</h3>
+        <div class="greek">τὸ κατὰ Ματθαῖον εὐαγγέλιον</div>
+        <div class="price">$400 <span class="unit">/ ten-week course</span></div>
+        <div class="level">Level: Beginner to Intermediate, no prior speaking experience needed</div>
+        <p class="desc">The Greek is simple, the teachings profound. We will read and discuss some of the most noteworthy passages from this gospel, such as the Sermon on the Mount (including the Beatitudes), Jesus’s parables and miracles, and finally his death and resurrection. The simple prose style of this gospel makes it accessible for students of most levels. This class is for anyone with a solid foundation in Ancient Greek, equivalent to two semesters of study. No prior experience in speaking Ancient Greek is required, but it won’t hurt!</p>
+        <a href="/contact" class="btn" target="_top">Sign Up</a>
       </div>
 
       <div class="card">
-        <h3>1:1 Tutoring</h3>
-        <div class="price">$80 <span style="font-size:13px; font-weight:400; color:var(--brown-mid);">/ session</span></div>
-        <ul>
-          <li>Personalized reading plan</li>
-          <li>Flexible scheduling</li>
-          <li>Homework feedback</li>
-          <li>Any level welcome</li>
-        </ul>
-        <a href="/contact" class="btn">Book Now</a>
+        <h3>Aesop’s Fables and Storytelling</h3>
+        <div class="greek">οἱ Αἰσώπου μῦθοι καὶ μυθολογία</div>
+        <div class="price">$400 <span class="unit">/ ten-week course</span></div>
+        <div class="level">Level: Intermediate, some speaking experience recommended</div>
+        <p class="desc">These stories are famous for their talking animals, humor, and often brutal moral lessons. They are written in simple but elegant Greek prose, perfect for beginner to intermediate students looking for something to help them progress to more advanced texts. We will place special emphasis in this class on the proper use of the Greek verb and participle system in telling stories. You will learn how Greek authors place emphasis and establish a sequence of events in their stories, and practice doing it yourself. You will then use what you’ve learned to craft and tell your own Aesop’s fable all in Ancient Greek!</p>
+        <a href="/contact" class="btn" target="_top">Sign Up</a>
+      </div>
+
+      <div class="card">
+        <h3>Plato’s Lesser Hippias</h3>
+        <div class="greek">Πλάτωνος Ἱππίας Ἐλάττων</div>
+        <div class="price">$400 <span class="unit">/ ten-week course</span></div>
+        <div class="level">Level: Intermediate to Advanced, some speaking experience highly recommended</div>
+        <p class="desc">Who is the greater hero: Achilles or Odysseus? What did the Ancient Greeks think about their famous word polytropos? Is it better to tell falsehoods on purpose or on accident? We will unravel the twists and turns of this dialogue as we read it and examine each line of argumentation. We will also pay special attention to Plato’s use of Attic idiom which, while challenging to unfamiliar readers, makes his prose unmatched in its elegance and wit. This class is for intermediate to advanced students who have at least some experience speaking Ancient Greek.</p>
+        <a href="/contact" class="btn" target="_top">Sign Up</a>
+      </div>
+
+      <div class="card">
+        <h3>Individual Tutoring</h3>
+        <div class="greek">ἰδία μάθησις</div>
+        <div class="price">$75 <span class="unit">/ 1-hour session</span></div>
+        <div class="level">Level: all levels</div>
+        <p class="desc">From beginner to advanced, whether you are starting from nothing or want help reading difficult authors proficiently, I will create a custom learning program with you so that you can meet your language learning goals. Private lessons are available for both Ancient Greek and Latin.</p>
+        <a href="/contact" class="btn" target="_top">Book Now</a>
       </div>
 
     </div>
+
+    <p class="fine">Class sessions are recorded if students wish to review or watch classes they miss. Full refunds may be requested until the first class, and during the term may be given on a pro rata basis.</p>
   </div>
 </div>

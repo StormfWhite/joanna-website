@@ -181,6 +181,8 @@
     margin: 2px 22px 12px 0;
   }
 
+  #joannaAbout .bio-panel ul { margin: 0 0 1em; padding-left: 1.2em; }
+  #joannaAbout .bio-panel li { font-size: 18px; line-height: 1.75; color: var(--muted); margin-bottom: 0.6em; }
   #joannaAbout .bio-panel p {
     margin: 0 0 16px;
     font-size: 18px;
@@ -226,6 +228,12 @@
   @media (max-width: 900px) {
     #joannaAbout .side-images { display: none; }
   }
+  /* phones: the panel uses the screen width; tap above or below it to close */
+  @media (max-width: 640px) {
+    #joannaAbout .panel-group { left: 12px; right: auto; width: calc(100vw - 24px); }
+    #joannaAbout .bio-panel { width: 100%; max-height: 74vh; padding: 20px; box-sizing: border-box; }
+    #joannaAbout .bio-panel p, #joannaAbout .bio-panel li { font-size: 16px; line-height: 1.6; }
+  }
 </style>
 
 <div id="joannaAbout">
@@ -270,8 +278,14 @@
       <label for="tab-method" class="tab-btn">My Teaching Method</label>
       <div class="panel-group">
         <div class="bio-panel">
-          <p>Replace this paragraph with a description of your teaching method — how a typical lesson is structured, the balance between spoken practice, reading, and grammar, and what makes your approach distinct.</p>
-          <p>You can add a second paragraph here on pacing, materials, or the kinds of texts and conversations students can expect to work through as they progress.</p>
+          <p>My approach to teaching Ancient Greek is simple but effective. In my classes, you will experience:</p>
+          <ul>
+            <li><strong>Immersion</strong>—classes are conducted in Ancient Greek, and there is minimal use of English or any other language.</li>
+            <li><strong>Interaction</strong>—I have my students ask and answer questions in Greek about the text, and I help you make sure your grammar and idiom is correct when you express yourself in the language.</li>
+            <li><strong>Comfort</strong>—reading texts and expressing your ideas in Ancient Greek is no easy task. I make sure to create a stress-free environment, where you will be encouraged to speak up and participate without fear of saying the wrong thing. Everyone makes mistakes, and I make sure to cultivate an environment of intellectual humility where there are always opportunities to learn and grow.</li>
+            <li><strong>Rapid progress</strong>—the immersive or direct approach is extremely effective for making quick progress in learning any language, and it is especially important to have a teacher who can employ this method for Ancient Greek, since without native speakers, there are few people who can give you comprehensible and authentic input. This is how you can most quickly bridge the gap from textbook Greek to reading real authors with ease. I myself learned how to read and speak Greek with this method, and I have seen firsthand the huge leaps in fluency my students have made with this method.</li>
+          </ul>
+          <p>All this results in the sublime joy of being able to read and discuss in their original language some of the most beautiful and profound works that human spirit has produced. Our monolingual approach allows for a depth of discussion and connection with the original text that translation-based courses can never match.</p>
         </div>
         <div class="side-images">
           <img src="https://raw.githubusercontent.com/StormfWhite/joanna-website/e13401b0b40eacbac0ded675a068e2b28702620b/images/joannateaching2.jpg" alt="Joanna teaching" />
