@@ -1,0 +1,80 @@
+<!-- ============================================================
+     SOCIAL LINKS ROW — paste this whole block into its own
+     Squarespace "Code Block" (Embed / Code element), set to HTML.
+     Position this block wherever you'd like on the page (e.g.
+     placed over your background artwork near the bottom-left).
+     Each link shows a Greek word by default; hovering that
+     specific link reveals its English name.
+     ============================================================ -->
+
+<style>
+  #joannaSocial {
+    --ink: #F4EFDF;
+    --yellow: #BBB03A;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    box-sizing: border-box;
+  }
+  #joannaSocial * { box-sizing: border-box; }
+
+  #joannaSocial .social-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  #joannaSocial .social-btn {
+    position: relative;
+    display: inline-grid;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    opacity: 0.7;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+    transition: color 0.2s ease, opacity 0.2s ease;
+  }
+
+  #joannaSocial .social-btn:hover {
+    color: var(--yellow);
+    opacity: 1;
+  }
+
+  #joannaSocial .s-en,
+  #joannaSocial .s-gr {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+    white-space: nowrap;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+  }
+
+  #joannaSocial .s-gr {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.25s ease, visibility 0s linear 0s;
+  }
+
+  #joannaSocial .social-btn:hover .s-en {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.25s ease, visibility 0s linear 0s;
+  }
+
+  #joannaSocial .social-btn:hover .s-gr {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+  }
+</style>
+
+<div id="joannaSocial">
+  <div class="social-row">
+    <a href="https://yourname.substack.com" target="_blank" rel="noopener noreferrer" class="social-btn"><span class="s-gr">Γραφαί</span><span class="s-en">Substack</span></a>
+    <a href="https://youtube.com/@yourchannel" target="_blank" rel="noopener noreferrer" class="social-btn"><span class="s-gr">Ταινίαι</span><span class="s-en">YouTube</span></a>
+    <a href="https://yourname.substack.com/audio" target="_blank" rel="noopener noreferrer" class="social-btn"><span class="s-gr">Ἀκούσματα</span><span class="s-en">Audio</span></a>
+    <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener noreferrer" class="social-btn"><span class="s-gr">Εἰκόνες</span><span class="s-en">Instagram</span></a>
+    <a href="https://twitter.com/yourhandle" target="_blank" rel="noopener noreferrer" class="social-btn"><span class="s-gr">Κελαδήματα</span><span class="s-en">Twitter</span></a>
+  </div>
+</div>
