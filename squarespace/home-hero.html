@@ -43,6 +43,10 @@
     color: var(--ink);
   }
 
+  /* the waving portrait block overlaps the button row: let clicks pass through it */
+  .fe-block-yui_3_17_2_1_1787403075271_10336,
+  .fe-block-yui_3_17_2_1_1787403075271_10336 * { pointer-events: none !important; }
+
   #joannaHero .bubble-svg {
     position: absolute;
     inset: 0;
