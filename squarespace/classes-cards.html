@@ -229,7 +229,7 @@
         <div class="level">Level: all levels</div>
         <p class="desc">From beginner to advanced, whether you are starting from nothing or want help reading difficult authors proficiently, I will create a custom learning program with you so that you can meet your language learning goals. Private lessons are available for both Ancient Greek and Latin.</p>
         <button type="button" class="more" popovertarget="jc-tutoring">Read more</button>
-        <a href="/contact" class="btn" target="_top">Book Now</a>
+        <a href="/contact" data-pay="tutoring" class="btn" target="_top">Book Now</a>
       </div>
 
       <div class="card">
@@ -239,7 +239,7 @@
         <div class="level">Level: Beginner to Intermediate, no prior speaking experience needed</div>
         <p class="desc">The Greek is simple, the teachings profound. We will read and discuss some of the most noteworthy passages from this gospel, such as the Sermon on the Mount (including the Beatitudes), Jesus’s parables and miracles, and finally his death and resurrection. The simple prose style of this gospel makes it accessible for students of most levels. This class is for anyone with a solid foundation in Ancient Greek, equivalent to two semesters of study. No prior experience in speaking Ancient Greek is required, but it won’t hurt!</p>
         <button type="button" class="more" popovertarget="jc-matthew">Read more</button>
-        <a href="/contact" class="btn" target="_top">Sign Up</a>
+        <a href="/contact" data-pay="matthew" class="btn" target="_top">Sign Up</a>
       </div>
 
       <div class="card">
@@ -249,7 +249,7 @@
         <div class="level">Level: Intermediate, some speaking experience recommended</div>
         <p class="desc">These stories are famous for their talking animals, humor, and often brutal moral lessons. They are written in simple but elegant Greek prose, perfect for beginner to intermediate students looking for something to help them progress to more advanced texts. We will place special emphasis in this class on the proper use of the Greek verb and participle system in telling stories. You will learn how Greek authors place emphasis and establish a sequence of events in their stories, and practice doing it yourself. You will then use what you’ve learned to craft and tell your own Aesop’s fable all in Ancient Greek!</p>
         <button type="button" class="more" popovertarget="jc-aesop">Read more</button>
-        <a href="/contact" class="btn" target="_top">Sign Up</a>
+        <a href="/contact" data-pay="aesop" class="btn" target="_top">Sign Up</a>
       </div>
 
       <div class="card">
@@ -259,7 +259,7 @@
         <div class="level">Level: Intermediate to Advanced, some speaking experience highly recommended</div>
         <p class="desc">Who is the greater hero: Achilles or Odysseus? What did the Ancient Greeks think about their famous word polytropos? Is it better to tell falsehoods on purpose or on accident? We will unravel the twists and turns of this dialogue as we read it and examine each line of argumentation. We will also pay special attention to Plato’s use of Attic idiom which, while challenging to unfamiliar readers, makes his prose unmatched in its elegance and wit. This class is for intermediate to advanced students who have at least some experience speaking Ancient Greek.</p>
         <button type="button" class="more" popovertarget="jc-hippias">Read more</button>
-        <a href="/contact" class="btn" target="_top">Sign Up</a>
+        <a href="/contact" data-pay="hippias" class="btn" target="_top">Sign Up</a>
       </div>
 
     </div>
@@ -273,7 +273,7 @@
         <div class="price">$75 <span class="unit">/ 1-hour session</span></div>
         <div class="level">Level: all levels</div>
         <p class="desc">From beginner to advanced, whether you are starting from nothing or want help reading difficult authors proficiently, I will create a custom learning program with you so that you can meet your language learning goals. Private lessons are available for both Ancient Greek and Latin.</p>
-        <a href="/contact" class="btn" target="_top">Book Now</a>
+        <a href="/contact" data-pay="tutoring" class="btn" target="_top">Book Now</a>
     </div>
 
     <div class="card pop" id="jc-matthew" popover>
@@ -283,7 +283,7 @@
         <div class="price">$400 <span class="unit">/ ten-week course</span></div>
         <div class="level">Level: Beginner to Intermediate, no prior speaking experience needed</div>
         <p class="desc">The Greek is simple, the teachings profound. We will read and discuss some of the most noteworthy passages from this gospel, such as the Sermon on the Mount (including the Beatitudes), Jesus’s parables and miracles, and finally his death and resurrection. The simple prose style of this gospel makes it accessible for students of most levels. This class is for anyone with a solid foundation in Ancient Greek, equivalent to two semesters of study. No prior experience in speaking Ancient Greek is required, but it won’t hurt!</p>
-        <a href="/contact" class="btn" target="_top">Sign Up</a>
+        <a href="/contact" data-pay="matthew" class="btn" target="_top">Sign Up</a>
     </div>
 
     <div class="card pop" id="jc-aesop" popover>
@@ -293,7 +293,7 @@
         <div class="price">$400 <span class="unit">/ ten-week course</span></div>
         <div class="level">Level: Intermediate, some speaking experience recommended</div>
         <p class="desc">These stories are famous for their talking animals, humor, and often brutal moral lessons. They are written in simple but elegant Greek prose, perfect for beginner to intermediate students looking for something to help them progress to more advanced texts. We will place special emphasis in this class on the proper use of the Greek verb and participle system in telling stories. You will learn how Greek authors place emphasis and establish a sequence of events in their stories, and practice doing it yourself. You will then use what you’ve learned to craft and tell your own Aesop’s fable all in Ancient Greek!</p>
-        <a href="/contact" class="btn" target="_top">Sign Up</a>
+        <a href="/contact" data-pay="aesop" class="btn" target="_top">Sign Up</a>
     </div>
 
     <div class="card pop" id="jc-hippias" popover>
@@ -303,7 +303,23 @@
         <div class="price">$400 <span class="unit">/ ten-week course</span></div>
         <div class="level">Level: Intermediate to Advanced, some speaking experience highly recommended</div>
         <p class="desc">Who is the greater hero: Achilles or Odysseus? What did the Ancient Greeks think about their famous word polytropos? Is it better to tell falsehoods on purpose or on accident? We will unravel the twists and turns of this dialogue as we read it and examine each line of argumentation. We will also pay special attention to Plato’s use of Attic idiom which, while challenging to unfamiliar readers, makes his prose unmatched in its elegance and wit. This class is for intermediate to advanced students who have at least some experience speaking Ancient Greek.</p>
-        <a href="/contact" class="btn" target="_top">Sign Up</a>
+        <a href="/contact" data-pay="hippias" class="btn" target="_top">Sign Up</a>
     </div>
   </div>
 </div>
+<script>
+/* Stripe Payment Links. Paste each LIVE buy.stripe.com URL here; an empty one keeps the button on /contact.
+   Never put a test_ link on the live site. */
+(function () {
+  var PAY = {
+    tutoring: "",
+    matthew: "",
+    aesop: "",
+    hippias: ""
+  };
+  document.querySelectorAll("#joannaClasses a[data-pay]").forEach(function (a) {
+    var url = PAY[a.getAttribute("data-pay")];
+    if (url) a.href = url;
+  });
+})();
+</script>
