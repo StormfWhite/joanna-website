@@ -290,13 +290,13 @@
     hand.alt = "";
     hand.style.cssText = "position:absolute;z-index:11;pointer-events:none;max-width:none;margin:0";
     var path = svg.querySelector("path"), shape = path.getAttribute("d");
-    /* the bubble's own tail, only longer: it ends on her cheek, above and beside the mouth */
+    /* the bubble's own tail, only longer: it stops just outside the corner of her mouth, as if she is saying it */
     function tail(p) {
       var s = svg.getBoundingClientRect();
       if (!s.width) return;
-      var cheek = p.left + 0.527 * p.width < s.left + 0.73 * s.width ? 0.665 : 0.527;
-      var x = (p.left + cheek * p.width - s.left) / s.width * 100;
-      var y = (p.top + 0.46 * p.height - s.top) / s.height * 124;
+      var lip = p.left + 0.522 * p.width < s.left + 0.73 * s.width ? 0.65 : 0.522;
+      var x = (p.left + lip * p.width - s.left) / s.width * 100;
+      var y = (p.top + 0.545 * p.height - s.top) / s.height * 124;
       var dy = y - 96, a = x - 80, b = x - 66;
       function n(v) { return v.toFixed(1); }
       path.setAttribute("d", shape.replace(/C\s*84,104[\s\S]*?66,96/,
