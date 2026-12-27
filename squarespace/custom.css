@@ -1,3 +1,5 @@
+/* Squarespace runs this file through LESS: keep every calc()/min() inside ~"..." */
+
 /* Phones: each page's painting fills the whole screen */
 @media only screen and (max-width: 767px) {
   .page-section {
@@ -14,13 +16,13 @@ body#collection-6a901c8abd4e6a1ff986a461 .page-section .fluid-engine { display: 
 body#collection-6a901c78b6a14442152ac4e8 .page-section { min-height: 100vh !important; }
 body#collection-6a901c78b6a14442152ac4e8 .page-section .content-wrapper { padding-top: 0 !important; padding-bottom: 0 !important; }
 body#collection-6a901c78b6a14442152ac4e8 .page-section .fluid-engine {
-  display: flex !important; flex-direction: column; justify-content: center; height: calc(100vh - 26px);
-  height: calc(100svh - 26px);
+  display: flex !important; flex-direction: column; justify-content: center; height: ~"calc(100vh - 26px)";
+  height: ~"calc(100svh - 26px)";
 }
 body#collection-6a901c78b6a14442152ac4e8 .page-section .fluid-engine > .fe-block { width: 100%; }
 body#collection-6a901c78b6a14442152ac4e8 .page-section iframe {
-  height: min(650px, calc(100vh - 34px)) !important;
-  height: min(650px, calc(100svh - 34px)) !important;
+  height: ~"min(650px, calc(100vh - 34px))" !important;
+  height: ~"min(650px, calc(100svh - 34px))" !important;
 }
 
 /* About: the panels are fixed to the screen, so no page scroll behind them, and
@@ -28,7 +30,7 @@ body#collection-6a901c78b6a14442152ac4e8 .page-section iframe {
 body#collection-6a8cc347ff53e0314da289bc .page-section { min-height: 100vh !important; }
 body#collection-6a8cc347ff53e0314da289bc .page-section .fluid-engine { display: block !important; }
 @media (min-width: 901px) {
-  #joannaAbout .panel-group { width: calc(100vw - 260px) !important; right: auto !important; }
+  #joannaAbout .panel-group { width: ~"calc(100vw - 260px)" !important; right: auto !important; }
   #joannaAbout .panel-group .bio-panel { flex: 0 1 680px; width: auto !important; min-width: 0; }
   #joannaAbout .panel-group .side-images { flex: 0 1 480px; min-width: 0; }
   #joannaAbout .side-images img.img-full { width: 100% !important; }
