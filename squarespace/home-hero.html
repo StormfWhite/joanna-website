@@ -296,7 +296,7 @@
       if (!s.width) return;
       var lip = p.left + 0.497 * p.width < s.left + 0.73 * s.width ? 0.675 : 0.497;
       var x = (p.left + lip * p.width - s.left) / s.width * 100;
-      var y = (p.top + 0.522 * p.height - s.top) / s.height * 124;
+      var y = (p.top + 0.51 * p.height - s.top) / s.height * 124;
       var dy = y - 96, a = x - 80, b = x - 66;
       function n(v) { return v.toFixed(1); }
       path.setAttribute("d", shape.replace(/C\s*84,104[\s\S]*?66,96/,
