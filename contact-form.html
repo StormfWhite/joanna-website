@@ -185,6 +185,19 @@
     text-underline-offset: 3px;
     cursor: pointer;
   }
+  /* short screens: tighten up so the whole form shows without scrolling */
+  @media (max-height: 820px) {
+    #joannaContact .contact-wrap { padding: 8px 16px; }
+    #joannaContact .contact-card { padding: 1rem 1.5rem; }
+    #joannaContact h1 { font-size: 27px; margin-bottom: 4px; }
+    #joannaContact .intro { font-size: 15px; line-height: 1.35; margin-bottom: 10px; }
+    #joannaContact .field { margin-bottom: 8px; }
+    #joannaContact label { margin-bottom: 2px; }
+    #joannaContact input[type="text"], #joannaContact input[type="email"], #joannaContact textarea { padding: 6px 12px; }
+    #joannaContact textarea { min-height: 70px; height: 70px; }
+    #joannaContact .submit-btn { padding: 9px 20px; margin-top: 0; }
+    #joannaContact .form-error { margin: 4px 0 0; min-height: 0; }
+  }
 </style>
 
 <div id="joannaContact">

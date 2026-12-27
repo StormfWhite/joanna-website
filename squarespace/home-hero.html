@@ -240,55 +240,80 @@
 </div>
 
 <style>
-  /* phones: nothing cut off, social links clear of the portrait, page can scroll */
+  /* phones: nothing cut off, compact enough to fit one screen */
   @media (max-width: 767px) {
     html:root, html body { height: auto !important; min-height: 100%; overflow-x: hidden !important; overflow-y: auto !important; }
     .fe-block-yui_3_17_2_1_1787403075271_36353 { grid-column: 1 / -1 !important; }
     #joannaHero .hero-grid, #joannaHero .teaching-style { width: auto; max-width: 100%; }
-    #joannaHero .teaching-style { padding: 1.8rem 1.6rem 9rem; }
-    #joannaHero h1 { white-space: normal; }
-    #joannaHero .btn { padding: 11px 18px; }
-    #joannaHero .cta-row { gap: 10px; margin-top: 22px; }
-    .fe-block-yui_3_17_2_1_1787403075271_41176 { position: relative; top: 40px !important; }
-    #joannaSocial .social-row { justify-content: center; }
+    #joannaHero .teaching-style { padding: 1.2rem 1.3rem 1.3rem; }
+    /* the bubble wraps all the text; its tail hangs below the box */
+    #joannaHero .bubble-svg { height: 129%; bottom: auto; }
+    #joannaHero h1 { white-space: normal; font-size: 24px; margin-bottom: 10px; }
+    #joannaHero .lead { font-size: 15px; line-height: 1.45; margin: 0; }
+    #joannaHero .lead-sub { font-size: 13px; margin-top: 6px; }
+    #joannaHero .btn { padding: 7px 9px; font-size: 11.5px; border-width: 3px; }
+    #joannaHero .cta-row { gap: 7px; margin-top: 14px; }
+    #joannaSocial .social-row { justify-content: center; flex-wrap: nowrap !important; gap: 9px !important; }
+    #joannaSocial .social-row a { font-size: 10.5px !important; letter-spacing: 0 !important; padding-left: 0 !important; padding-right: 0 !important; min-width: 0 !important; white-space: nowrap; }
+    /* stack: bubble, portrait, links, filling exactly one screen */
+    .page-section .fluid-engine { display: flex !important; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - 26px); }
+    .page-section .fluid-engine > .fe-block { width: 100%; }
+    .fe-block-yui_3_17_2_1_1787403075271_10336 { height: min(30svh, 260px); margin-top: 18px; }
+    .fe-block-yui_3_17_2_1_1787403075271_10336 .sqs-block, .fe-block-yui_3_17_2_1_1787403075271_10336 .sqs-block div { height: 100% !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+    .fe-block-yui_3_17_2_1_1787403075271_10336 img { height: 100% !important; width: 100% !important; object-fit: contain !important; object-position: right bottom !important; }
+    .fe-block-yui_3_17_2_1_1787403075271_41176 { position: static; padding: 6px 0 10px; }
   }
+  @media (min-width: 768px) { .page-section { min-height: 100vh !important; display: flex !important; flex-direction: column; justify-content: flex-end; } }
+  /* shorter laptop screens: shrink the whole page to fit instead of cutting the links off */
+  @media (min-width: 1700px) and (max-height: 1060px) { .page-section .content { zoom: 0.91; } }
+  @media (min-width: 768px) and (max-height: 890px) { .page-section .content { zoom: 0.93; } }
+  @media (min-width: 768px) and (max-height: 830px) { .page-section .content { zoom: 0.86; } }
+  @media (min-width: 768px) and (max-height: 770px) { .page-section .content { zoom: 0.80; } }
+  @media (min-width: 768px) and (max-height: 710px) { .page-section .content { zoom: 0.73; } }
+  @media (min-width: 768px) and (max-height: 650px) { .page-section .content { zoom: 0.66; } }
 </style>
 
 <script>
-/* The bubble's tail comes out of Joanna's mouth: in front of her face, behind her raised hand. */
+/* Joanna's raised hand sits in front of the speech bubble; the bubble's tail passes over her face. */
 (function () {
   var PHOTO = ".fe-block-yui_3_17_2_1_1787403075271_10336";
   var HAND = "https://stormfwhite.github.io/joanna-website/images/joanna_waving_hand.png";
-  var MOUTH = { x: 0.548, y: 0.532 };   /* where the mouth is inside the portrait, 0 to 1 */
   function setup() {
     var img = document.querySelector(PHOTO + " img");
     var svg = document.querySelector("#joannaHero svg.bubble-svg");
-    var box = document.querySelector("#joannaHero .teaching-style");
-    if (!img || !svg || !box) return;
-    /* a new portrait needs a new hand cut-out and mouth position: otherwise keep the plain bubble */
+    if (!img || !svg) return;
+    /* a new portrait needs a new hand cut-out: otherwise leave the bubble behind her */
     if ((img.getAttribute("data-src") || img.src).indexOf("joanna_waving_gemini_nobg") < 0) return;
     var photo = img.closest(".fe-block"), grid = photo.parentNode;
-    var text = svg.closest(".fe-block"), path = svg.querySelector("path");
+    var text = svg.closest(".fe-block");
     var hand = new Image();
     hand.alt = "";
     hand.style.cssText = "position:absolute;z-index:11;pointer-events:none;max-width:none;margin:0";
+    var path = svg.querySelector("path"), shape = path.getAttribute("d");
+    /* the bubble's own tail, only longer: it ends on her cheek, above and beside the mouth */
+    function tail(p) {
+      var s = svg.getBoundingClientRect();
+      if (!s.width) return;
+      var cheek = p.left + 0.527 * p.width < s.left + 0.73 * s.width ? 0.665 : 0.527;
+      var x = (p.left + cheek * p.width - s.left) / s.width * 100;
+      var y = (p.top + 0.46 * p.height - s.top) / s.height * 124;
+      var dy = y - 96, a = x - 80, b = x - 66;
+      function n(v) { return v.toFixed(1); }
+      path.setAttribute("d", shape.replace(/C\s*84,104[\s\S]*?66,96/,
+        "C " + n(80 + a * .25) + "," + n(96 + dy * .33) + " " + n(80 + a * .5) + "," + n(96 + dy * .67) + " " + n(x) + "," + n(y) + " " +
+        "C " + n(66 + b * .67) + "," + n(96 + dy * .75) + " " + n(66 + b * .27) + "," + n(96 + dy * .33) + " 66,96"));
+    }
     function draw() {
-      var p = img.getBoundingClientRect(), s = svg.getBoundingClientRect(), g = grid.getBoundingClientRect();
-      if (!p.width || !s.width) return;
-      var x = (p.left + MOUTH.x * p.width - s.left) / s.width * 100;
-      var y = (p.top + MOUTH.y * p.height - s.top) / s.height * 124;
-      /* keep the base of the tail up and to the left of the mouth, so it never crosses the eyes */
-      var right = Math.max(34, Math.min(80, x - 14)), left = right - 12;
-      function at(from, to, t) { return (from + (to - from) * t).toFixed(1); }
-      path.setAttribute("d",
-        "M14,2 Q50,-6 86,2 A12,12 0 0 1 98,14 Q106,50 98,88 A12,12 0 0 1 86,96 H" + right.toFixed(1) + " " +
-        "C " + right.toFixed(1) + "," + at(96, y, .6) + " " + at(right, x, .4) + "," + at(96, y, 1.04) + " " + x.toFixed(1) + "," + y.toFixed(1) + " " +
-        "C " + at(left, x, .4) + "," + at(96, y, 1.18) + " " + left.toFixed(1) + "," + at(96, y, .7) + " " + left.toFixed(1) + ",96 " +
-        "Q40,102 14,96 A12,12 0 0 1 2,88 Q-6,50 2,14 A12,12 0 0 1 14,2 Z");
-      hand.style.left = (p.left - g.left) + "px";
-      hand.style.top = (p.top - g.top) + "px";
-      hand.style.width = p.width + "px";
-      hand.style.height = p.height + "px";
+      var p = img.getBoundingClientRect(), g = grid.getBoundingClientRect();
+      var z = grid.currentCSSZoom || 1, cs = getComputedStyle(img);
+      if (!p.width) return;
+      tail(p);
+      hand.style.left = (p.left - g.left) / z + "px";
+      hand.style.top = (p.top - g.top) / z + "px";
+      hand.style.width = p.width / z + "px";
+      hand.style.height = p.height / z + "px";
+      hand.style.objectFit = cs.objectFit;
+      hand.style.objectPosition = cs.objectPosition;
     }
     hand.onload = function () {
       grid.style.position = "relative";
@@ -297,7 +322,7 @@
       draw();
       if (window.ResizeObserver) {
         var ro = new ResizeObserver(draw);
-        [img, box, grid].forEach(function (el) { ro.observe(el); });
+        [img, grid].forEach(function (el) { ro.observe(el); });
       }
       window.addEventListener("resize", draw);
       window.addEventListener("load", draw);
