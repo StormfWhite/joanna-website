@@ -238,3 +238,73 @@
     </div>
   </section>
 </div>
+
+<style>
+  /* phones: nothing cut off, social links clear of the portrait, page can scroll */
+  @media (max-width: 767px) {
+    html:root, html body { height: auto !important; min-height: 100%; overflow-x: hidden !important; overflow-y: auto !important; }
+    .fe-block-yui_3_17_2_1_1787403075271_36353 { grid-column: 1 / -1 !important; }
+    #joannaHero .hero-grid, #joannaHero .teaching-style { width: auto; max-width: 100%; }
+    #joannaHero .teaching-style { padding: 1.8rem 1.6rem 9rem; }
+    #joannaHero h1 { white-space: normal; }
+    #joannaHero .btn { padding: 11px 18px; }
+    #joannaHero .cta-row { gap: 10px; margin-top: 22px; }
+    .fe-block-yui_3_17_2_1_1787403075271_41176 { position: relative; top: 40px !important; }
+    #joannaSocial .social-row { justify-content: center; }
+  }
+</style>
+
+<script>
+/* The bubble's tail comes out of Joanna's mouth: in front of her face, behind her raised hand. */
+(function () {
+  var PHOTO = ".fe-block-yui_3_17_2_1_1787403075271_10336";
+  var HAND = "https://stormfwhite.github.io/joanna-website/images/joanna_waving_hand.png";
+  var MOUTH = { x: 0.548, y: 0.532 };   /* where the mouth is inside the portrait, 0 to 1 */
+  function setup() {
+    var img = document.querySelector(PHOTO + " img");
+    var svg = document.querySelector("#joannaHero svg.bubble-svg");
+    var box = document.querySelector("#joannaHero .teaching-style");
+    if (!img || !svg || !box) return;
+    /* a new portrait needs a new hand cut-out and mouth position: otherwise keep the plain bubble */
+    if ((img.getAttribute("data-src") || img.src).indexOf("joanna_waving_gemini_nobg") < 0) return;
+    var photo = img.closest(".fe-block"), grid = photo.parentNode;
+    var text = svg.closest(".fe-block"), path = svg.querySelector("path");
+    var hand = new Image();
+    hand.alt = "";
+    hand.style.cssText = "position:absolute;z-index:11;pointer-events:none;max-width:none;margin:0";
+    function draw() {
+      var p = img.getBoundingClientRect(), s = svg.getBoundingClientRect(), g = grid.getBoundingClientRect();
+      if (!p.width || !s.width) return;
+      var x = (p.left + MOUTH.x * p.width - s.left) / s.width * 100;
+      var y = (p.top + MOUTH.y * p.height - s.top) / s.height * 124;
+      /* keep the base of the tail up and to the left of the mouth, so it never crosses the eyes */
+      var right = Math.max(34, Math.min(80, x - 14)), left = right - 12;
+      function at(from, to, t) { return (from + (to - from) * t).toFixed(1); }
+      path.setAttribute("d",
+        "M14,2 Q50,-6 86,2 A12,12 0 0 1 98,14 Q106,50 98,88 A12,12 0 0 1 86,96 H" + right.toFixed(1) + " " +
+        "C " + right.toFixed(1) + "," + at(96, y, .6) + " " + at(right, x, .4) + "," + at(96, y, 1.04) + " " + x.toFixed(1) + "," + y.toFixed(1) + " " +
+        "C " + at(left, x, .4) + "," + at(96, y, 1.18) + " " + left.toFixed(1) + "," + at(96, y, .7) + " " + left.toFixed(1) + ",96 " +
+        "Q40,102 14,96 A12,12 0 0 1 2,88 Q-6,50 2,14 A12,12 0 0 1 14,2 Z");
+      hand.style.left = (p.left - g.left) + "px";
+      hand.style.top = (p.top - g.top) + "px";
+      hand.style.width = p.width + "px";
+      hand.style.height = p.height + "px";
+    }
+    hand.onload = function () {
+      grid.style.position = "relative";
+      text.style.zIndex = 10;
+      grid.appendChild(hand);
+      draw();
+      if (window.ResizeObserver) {
+        var ro = new ResizeObserver(draw);
+        [img, box, grid].forEach(function (el) { ro.observe(el); });
+      }
+      window.addEventListener("resize", draw);
+      window.addEventListener("load", draw);
+      setTimeout(draw, 1500);
+    };
+    hand.src = HAND;
+  }
+  if (document.readyState === "complete") setup(); else window.addEventListener("load", setup);
+})();
+</script>
