@@ -250,7 +250,7 @@
           <p>Outside of her academic pursuits, Joanna likes to spend time in the outdoors and going on hikes, and she is also an avid home cook. Her favorite cuisines to cook are Mexican, Indian, Greek, and Levantine.</p>
         </div>
         <div class="side-images">
-          <img class="img-full" src="https://stormfwhite.github.io/joanna-website/images/Joannabooks-web.jpg" alt="Joanna with books" />
+          <img class="img-full" src="https://stormfwhite.github.io/joanna-website/images/Joannabooks-web2.jpg" alt="Joanna with books" />
         </div>
       </div>
       <label for="tab-about" class="hover-bridge" aria-hidden="true"></label>
@@ -298,3 +298,54 @@
 
   </div>
 </div>
+
+<style>
+  /* each bio fits the screen: the script below picks the largest text size that needs no scrolling */
+  #joannaAbout .bio-panel p, #joannaAbout .bio-panel li { font-size: var(--fs, 18px) !important; line-height: 1.5 !important; margin: 0 0 .65em !important; }
+  #joannaAbout .bio-panel li { margin-bottom: .4em !important; }
+  #joannaAbout .bio-panel .fit > :last-child { margin-bottom: 0 !important; }
+  @media (min-width: 901px) {
+    #joannaAbout .panel-group { align-items: center; }
+    #joannaAbout .panel-group .bio-panel { flex: 1 1 auto !important; max-width: 1180px; max-height: calc(100vh - 36px) !important; padding: 20px 26px !important; box-sizing: border-box; }
+    #joannaAbout .panel-group .side-images { flex: 0 0 clamp(200px, 21vw, 420px) !important; }
+    #joannaAbout .side-images img { width: 100% !important; max-height: calc(50vh - 30px); object-fit: cover; }
+    #joannaAbout .side-images img.img-full { max-height: calc(100vh - 36px); object-fit: contain; height: auto !important; }
+    #joannaAbout .bio-panel .headshot { width: 90px !important; height: 90px !important; }
+  }
+  @media (max-width: 900px) {
+    #joannaAbout .panel-group .bio-panel { max-height: 88vh !important; max-height: 88svh !important; padding: 14px !important; }
+    #joannaAbout .bio-panel .headshot { width: 64px !important; height: 64px !important; margin: 0 10px 4px 0 !important; }
+  }
+</style>
+
+<script>
+(function () {
+  function fit() {
+    var wide = window.innerWidth > 900;
+    [].forEach.call(document.querySelectorAll("#joannaAbout .bio-panel"), function (panel) {
+      var box = panel.querySelector(":scope > .fit");
+      if (!box) {
+        box = document.createElement("div");
+        box.className = "fit";
+        while (panel.firstChild) box.appendChild(panel.firstChild);
+        panel.appendChild(box);
+      }
+      if (!panel.clientWidth) return;
+      box.style.columnCount = wide && panel.clientWidth >= 620 && box.textContent.length > 2200 ? 2 : 1;
+      box.style.columnGap = "28px";
+      var smallest = wide ? 11.5 : 12.5, size = wide ? 19 : 16.5;
+      for (; size >= smallest; size -= 0.25) {
+        panel.style.setProperty("--fs", size + "px");
+        if (panel.scrollHeight <= panel.clientHeight + 1) return;
+      }
+      /* too long for this screen at a readable size: keep it readable and let the panel scroll */
+      panel.style.setProperty("--fs", (wide ? 13 : 15) + "px");
+    });
+  }
+  fit();
+  window.addEventListener("load", fit);
+  window.addEventListener("resize", fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+  [].forEach.call(document.querySelectorAll("#joannaAbout .side-images img"), function (i) { i.addEventListener("load", fit); });
+})();
+</script>
